@@ -33,9 +33,9 @@ AoC2026Day02 >> part2: lines [
 	| waypoints program pos total |
 	total := 0.
 	waypoints := CyclicReader on: 'roygbv'.
-	
-	program := self rearrangeProgram: (lines first asArray).
-	Transcript showCr: program.
+
+	program := self rearrangeProgram: lines first asArray.
+
 	pos := waypoints next.
 
 	program do: [ :next |
@@ -54,11 +54,11 @@ AoC2026Day02 >> rearrangeProgram: program [
 	| weights |
 	weights := {
 		           ($r -> 6).
-		           ($o -> 5).
-		           ($y -> 4).
+		           ($o -> 1).
+		           ($y -> 2).
 		           ($g -> 3).
-		           ($b -> 2).
-		           ($v -> 1) } asDictionary.
+		           ($b -> 4).
+		           ($v -> 5) } asDictionary.
 
 	^ program sorted: [ :a :b | (weights at: a) >= (weights at: b) ]
 ]

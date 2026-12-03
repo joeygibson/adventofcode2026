@@ -70,7 +70,7 @@ AoC2026Day02Test >> testPart2WithRealData [
 		show: runResult answer printString;
 		cr.
 
-	self assert: runResult answer equals: 0.
+	self assert: runResult answer equals: 6031.
 
 ]
 
